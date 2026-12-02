@@ -20,18 +20,18 @@ type AnalyzeInput struct {
 // IndicatorInput drives tradingview_indicator: one indicator with custom
 // parameters on a single timeframe.
 type IndicatorInput struct {
-	Symbol     string   `json:"symbol" jsonschema:"description=TradingView symbol (e.g. BINANCE:BTCUSDT).,required"`
-	Resolution string   `json:"resolution" jsonschema:"description=Bar resolution (1/5/15/60/240/D/W or aliases 1m/15m/1h/4h/1d/1w).,required"`
-	Indicator  string   `json:"indicator" jsonschema:"description=Indicator id: rsi macd ema bollinger atr supertrend vwap obv adx stochrsi divergence sr volume_profile fib price_context.,required"`
-	Bars       int      `json:"bars,omitempty" jsonschema:"description=Bars to compute over (>=50).,minimum=50,maximum=5000,default=300"`
-	Period     int      `json:"period,omitempty" jsonschema:"description=Lookback period override (rsi/atr/adx/bollinger/vwap/supertrend/stochrsi)."`
-	Fast       int      `json:"fast,omitempty" jsonschema:"description=MACD fast EMA period (default 12)."`
-	Slow       int      `json:"slow,omitempty" jsonschema:"description=MACD slow EMA period (default 26)."`
-	Signal     int      `json:"signal,omitempty" jsonschema:"description=MACD signal EMA period (default 9)."`
-	StdDev     float64  `json:"std_dev,omitempty" jsonschema:"description=Bollinger standard-deviation multiplier (default 2.0)."`
-	Multiplier float64  `json:"multiplier,omitempty" jsonschema:"description=Supertrend ATR multiplier (default 3.0)."`
-	Periods    []int    `json:"periods,omitempty" jsonschema:"description=EMA periods (default 20,50,200)."`
-	Lookback   int      `json:"lookback,omitempty" jsonschema:"description=Lookback window for sr/volume_profile/fib/price_context."`
+	Symbol     string  `json:"symbol" jsonschema:"description=TradingView symbol (e.g. BINANCE:BTCUSDT).,required"`
+	Resolution string  `json:"resolution" jsonschema:"description=Bar resolution (1/5/15/60/240/D/W or aliases 1m/15m/1h/4h/1d/1w).,required"`
+	Indicator  string  `json:"indicator" jsonschema:"description=Indicator id: rsi macd ema bollinger atr supertrend vwap obv adx stochrsi divergence sr volume_profile fib price_context.,required"`
+	Bars       int     `json:"bars,omitempty" jsonschema:"description=Bars to compute over (>=50).,minimum=50,maximum=5000,default=300"`
+	Period     int     `json:"period,omitempty" jsonschema:"description=Lookback period override (rsi/atr/adx/bollinger/vwap/supertrend/stochrsi)."`
+	Fast       int     `json:"fast,omitempty" jsonschema:"description=MACD fast EMA period (default 12)."`
+	Slow       int     `json:"slow,omitempty" jsonschema:"description=MACD slow EMA period (default 26)."`
+	Signal     int     `json:"signal,omitempty" jsonschema:"description=MACD signal EMA period (default 9)."`
+	StdDev     float64 `json:"std_dev,omitempty" jsonschema:"description=Bollinger standard-deviation multiplier (default 2.0)."`
+	Multiplier float64 `json:"multiplier,omitempty" jsonschema:"description=Supertrend ATR multiplier (default 3.0)."`
+	Periods    []int   `json:"periods,omitempty" jsonschema:"description=EMA periods (default 20,50,200)."`
+	Lookback   int     `json:"lookback,omitempty" jsonschema:"description=Lookback window for sr/volume_profile/fib/price_context."`
 }
 
 // AnalyzeOutput is the compact multi-timeframe analysis result.

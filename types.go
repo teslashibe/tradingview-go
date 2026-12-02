@@ -27,11 +27,11 @@ type ChartData struct {
 // resolution, plus per-resolution errors so a partial failure does
 // not lose the slabs that did succeed.
 type MultiChartData struct {
-	Symbol    string                 `json:"symbol"`
-	Slabs     map[string]*ChartData  `json:"slabs"`
-	Errors    map[string]string      `json:"errors,omitempty"`
-	FetchedAt time.Time              `json:"fetched_at"`
-	LatencyMs int64                  `json:"latency_ms"`
+	Symbol    string                `json:"symbol"`
+	Slabs     map[string]*ChartData `json:"slabs"`
+	Errors    map[string]string     `json:"errors,omitempty"`
+	FetchedAt time.Time             `json:"fetched_at"`
+	LatencyMs int64                 `json:"latency_ms"`
 }
 
 // SymbolMatch is a single hit from SearchSymbols. Use the Full() helper
