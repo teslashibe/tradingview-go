@@ -25,10 +25,10 @@ type cacheEntry struct {
 // lruCache is a small TTL+LRU cache. Entries past their TTL are
 // treated as misses and evicted on read.
 type lruCache struct {
-	mu       sync.Mutex
-	max      int
-	ll       *list.List
-	idx      map[cacheKey]*list.Element
+	mu  sync.Mutex
+	max int
+	ll  *list.List
+	idx map[cacheKey]*list.Element
 }
 
 func newCache(size int) *lruCache {
